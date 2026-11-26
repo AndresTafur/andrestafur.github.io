@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on JT Tech Notes</title><link>/posts/</link><description>Recent content in Posts on JT Tech Notes</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Fri, 15 Aug 2025 20:22:05 -0500</lastBuildDate><atom:link href="/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>Kubernetes in Qemu</title><link>/posts/k8s-on-qemu/</link><pubDate>Fri, 15 Aug 2025 20:22:05 -0500</pubDate><guid>/posts/k8s-on-qemu/</guid><description>&lt;h1 id="introduction"&gt;Introduction&lt;/h1&gt;
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:ns0="http://www.w3.org/2005/Atom" version="2.0"><channel><title>Posts on JT Tech Notes</title><link>/posts/</link><description>Recent content in Posts on JT Tech Notes</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Fri, 15 Aug 2025 20:22:05 -0500</lastBuildDate><ns0:link href="/posts/index.xml" rel="self" type="application/rss+xml" /><item><title>Kubernetes in Qemu</title><link>/posts/k8s-on-qemu/</link><pubDate>Fri, 15 Aug 2025 20:22:05 -0500</pubDate><guid>/posts/k8s-on-qemu/</guid><description>&lt;h1 id="introduction"&gt;Introduction&lt;/h1&gt;
 &lt;p&gt;The following excercise will build a full kubernetes cluster installation on top of an heterogeneous set of qemu virtual machines as worker nodes.&lt;/p&gt;
 &lt;p&gt;Steps:&lt;/p&gt;
 &lt;ol&gt;
@@ -10,4 +11,27 @@
 &lt;p&gt;&lt;img src="intro.svg" alt="Virtual Network"&gt;&lt;/p&gt;
 &lt;p&gt;Each worker will be a different Virtual Machine running Debian GNU/Linux on Qemu to show node affinities.&lt;/p&gt;
 &lt;h1 id="preparing-the-host-and-virtual-network"&gt;Preparing the host and virtual network&lt;/h1&gt;
-&lt;p&gt;Options like VDE and TUN/TAP can be considered for virtual networking, we&amp;rsquo;ll be using the later one:&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;Options like VDE and TUN/TAP can be considered for virtual networking, we&amp;rsquo;ll be using the later one:&lt;/p&gt;</description></item><item><title>Golang Stuff</title><link>/posts/go_notes/</link><pubDate>Sat, 15 Aug 2020 20:22:05 -0500</pubDate><guid>/posts/go_notes/</guid><description>&lt;h1 id="some-notes-on-go-design-principles"&gt;Some notes on &amp;ldquo;Go Design Principles&amp;rdquo;&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Orthogonality&lt;/strong&gt;:
+As stated in python &amp;ldquo;There should be one&amp;ndash; and preferably only one &amp;ndash;obvious way to do it.&amp;rdquo;
+The same principle applies to golang, there is a small set of features but they are independent to eachother, no overlapping.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Simplicity&lt;/strong&gt;: Less techniques. Unlike languages with polymorphism or overrides ( C++, Java). There is no inheritance, dispatching mechanisms or vtable overrides.&lt;/p&gt;
+&lt;h1 id="directory"&gt;Directory&lt;/h1&gt;
+&lt;p&gt;Go requires every .go file within the exact same directory to belong to the exact same package name&lt;/p&gt;</description></item><item><title>Typescript</title><link>/posts/typescript_notes/</link><pubDate>Fri, 15 Aug 2025 20:22:05 -0500</pubDate><guid>/posts/typescript_notes/</guid><description>&lt;h1 id="first-things-first"&gt;First things first&lt;/h1&gt;
+&lt;p&gt;Typescript is not an interpreted language, it &lt;strong&gt;transpiles&lt;/strong&gt; to an interpreted language which is Javascript; And it contains all of javascript, i.e it is a superset of JS.&lt;/p&gt;
+&lt;p&gt;Given that JS is a subset, all JS code is also TS code. This means the typescript interpreter needs to infer types based on initial values:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-typescript" data-lang="typescript"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;let&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;x&lt;/span&gt; &lt;span style="color:#f92672"&gt;=&lt;/span&gt; &lt;span style="color:#e6db74"&gt;&amp;#39;a Name&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a6e22e"&gt;x&lt;/span&gt;.&lt;span style="color:#a6e22e"&gt;toUppercase&lt;/span&gt;() &lt;span style="color:#75715e"&gt;// Property &amp;#39;toUppercase&amp;#39; doesnt exist in string
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Always favor having a tsconfig.json over command line options for repeatability.&lt;/p&gt;</description></item><item><title>Kafka Stuff</title><link>/posts/kafka/</link><pubDate>Sat, 15 Aug 2020 20:22:05 -0500</pubDate><guid>/posts/kafka/</guid><description>&lt;p&gt;Apache Kafka is a JVM (Java/Scala) application. The original use case for Kafka, designed at LinkedIn, was user activity tracking, ActiveMQ was tried but it was insufficient to handle the amount of data being ingested.&lt;/p&gt;
+&lt;p&gt;(See ActiveMQ where topics and queues are also available this is part of JMS spec.)&lt;/p&gt;
+&lt;p&gt;&lt;img src="kafka_overview.png" alt="Kafka overview"&gt;&lt;/p&gt;
+&lt;h1 id="notes-on-kafka"&gt;Notes on Kafka&lt;/h1&gt;
+&lt;h2 id="differences-between-queuing-and-kafka"&gt;Differences between queuing and kafka&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;In kafka consumers read at their own pace using an offset.&lt;/li&gt;
+&lt;li&gt;Messages stay in log; while MQ&amp;rsquo;s usually remove the message upon ACK.&lt;/li&gt;
+&lt;li&gt;MQ&amp;rsquo;s are not designed for replay, while kafka is.&lt;/li&gt;
+&lt;li&gt;Data retention is massive in Kafka (TB-PB), while MQ&amp;rsquo;s have orders of GB&amp;rsquo;s.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="usecases"&gt;Usecases&lt;/h3&gt;
+&lt;p&gt;MQ:&lt;/p&gt;</description></item></channel></rss>
